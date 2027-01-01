@@ -1,0 +1,3 @@
+# AI MASTER OFFICE
+# Python standard library is used in the current prototype.
+# No external packages required yet.
