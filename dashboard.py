@@ -1,74 +1,62 @@
-
-import json
+import streamlit as st
 from datetime import datetime
 
+st.set_page_config(
+    page_title="AI MASTER OFFICE",
+    page_icon="🤖",
+    layout="wide"
+)
 
-class OfficeDashboard:
+st.title("🤖 AI MASTER OFFICE")
+st.subheader("AI OFFICE CONTROL ROOM")
 
-    def __init__(self):
+st.write("Central Command Dashboard")
 
-        self.office_name = "AI MASTER OFFICE"
+st.divider()
 
-        self.agents = {
-            "AI Manager": "Ready",
-            "Research Agent": "Ready",
-            "Script Writer": "Ready",
-            "Voice Agent": "Ready",
-            "Video Creator": "Ready",
-            "Video Editor": "Ready",
-            "Publishing Agent": "Ready",
-            "Analytics Agent": "Ready"
-        }
+agents = [
+    "AI Manager",
+    "Research Agent",
+    "Script Writer",
+    "Voice Agent",
+    "Video Creator",
+    "Video Editor",
+    "Publishing Agent",
+    "Analytics Agent"
+]
 
-    def show_dashboard(self):
+st.header("⚙️ AGENT CONTROL CENTER")
 
-        print("\n" + "=" * 45)
-        print(self.office_name)
-        print("=" * 45)
+cols = st.columns(4)
 
-        print("Date:", datetime.now().strftime("%Y-%m-%d"))
+for i, agent in enumerate(agents):
+    with cols[i % 4]:
+        st.info(f"🤖 {agent}")
+        st.caption("Status: Ready")
 
-        print("\nAGENT STATUS")
+st.divider()
 
-        for name, status in self.agents.items():
+st.header("🌐 SOCIAL MEDIA DEPARTMENT")
 
-            print(f"{name}: {status}")
+col1, col2, col3 = st.columns(3)
 
-        print("\nTOTAL AGENTS:", len(self.agents))
+with col1:
+    st.subheader("▶️ YouTube")
+    st.write("Content workflow")
 
-        print("OFFICE STATUS: INITIALIZED")
+with col2:
+    st.subheader("📸 Instagram")
+    st.write("Content workflow")
 
-        print("=" * 45)
+with col3:
+    st.subheader("📘 Facebook")
+    st.write("Content workflow")
 
-    def export_report(self):
+st.divider()
 
-        report = {
-            "office": self.office_name,
-            "agents": self.agents,
-            "total_agents": len(self.agents),
-            "status": "initialized"
-        }
+st.header("📊 OFFICE ACTIVITY")
 
-        with open(
-            "office_dashboard.json",
-            "w",
-            encoding="utf-8"
-        ) as file:
+st.write("Office Status: Initialized")
+st.write("Date:", datetime.now().strftime("%d-%m-%Y"))
 
-            json.dump(
-                report,
-                file,
-                indent=4
-            )
-
-        print("Dashboard report saved!")
-
-
-if __name__ == "__main__":
-
-    dashboard = OfficeDashboard()
-
-    dashboard.show_dashboard()
-
-    dashboard.export_report()
-  
+st.success("AI MASTER OFFICE CONTROL ROOM LOADED")
