@@ -33,9 +33,9 @@ class TestAIMasterOffice(unittest.TestCase):
         self.assertIn("AI", script)
 
     def test_voice_agent(self):
-        agent = VoiceAgent()
-        result = agent.prepare_voice("Hello AI")
-        self.assertEqual(result["status"], "prepared")
+    agent = VoiceAgent()
+    result = agent.prepare_voice("Hello AI")
+    self.assertTrue(result.endswith(".mp3")
 
     def test_video_creator(self):
         agent = VideoCreator()
